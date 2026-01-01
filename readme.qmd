@@ -1,0 +1,71 @@
+---
+title: "Insurance Project"
+format: gfm
+---
+
+# Introduction
+This is a project about predicting insurance prices via linear regression, supervised machine learning.
+
+
+```{python}
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as mplt
+```
+
+
+```{python}
+df = pd.read_csv("insurance_data.csv")
+```
+
+
+```{python}
+df.describe()
+```
+
+
+```{python}
+df.info()
+```
+
+
+
+```{python}
+sns.relplot(data= df, x = "age", y = "charges", hue= "smoker")
+```
+
+
+
+```{python}
+sns.kdeplot(df, x = "charges", hue = "smoker")
+```
+
+
+
+```{python}
+sns.boxplot(data= df, x = "smoker", y = "charges", hue = "region")
+```
+
+
+```{python}
+
+df['has_children'] = df['children'].apply(lambda x: 0 if x == 0 else 1)
+
+```
+
+```{python}
+sns.boxplot(data= df, x = "smoker", y = "charges", hue = "has_children")
+```
+
+
+
+```{python}
+import statsmodels.formula.api as smf
+```
+
+
+
+```{python}
+model_1 = smf.ols('charges ~ age * sex * bmi * children * smoker * region * has_children', data = df).fit()
+print(model_1.summary())
+```
